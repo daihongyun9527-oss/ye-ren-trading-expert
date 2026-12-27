@@ -1,0 +1,15 @@
+# Python bytecode and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# macOS / Windows filesystem metadata
+.DS_Store
+Thumbs.db
+
+# Local editor and runtime state
+.vscode/
+.idea/
+*.swp
+*.swo
