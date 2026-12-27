@@ -1,0 +1,192 @@
+{
+ "stats": {
+  "rows_total": 1237,
+  "with_id": 1230,
+  "without_id": 7,
+  "with_title": 1230,
+  "with_date": 1219,
+  "with_likes": 940,
+  "no_ledger_entry": 7,
+  "unique_ids": 1230,
+  "dup_id_count": 0,
+  "transcript_files": 260,
+  "transcript_numeric": 258,
+  "transcript_special": {
+   "聊技术32": "liao-ji-shu-32-fu-lao-tai-tai-transcript-whisper.md",
+   "聊技术35": "liao-ji-shu-35-yi-rou-san-chi-transcript-whisper.md"
+  },
+  "declared_count": 260,
+  "declared_numeric_parsed": 258,
+  "declared_special": [
+   "聊技术第 32 集",
+   "聊技术第 35 集"
+  ],
+  "declared_not_in_files": [],
+  "files_not_in_declared": [],
+  "special_mapped": {
+   "聊技术35": 487,
+   "聊技术32": 519
+  },
+  "transcript_numbers_effective": 260,
+  "segments": {
+   "1-140": {
+    "total": 140,
+    "with_id": 139,
+    "with_title": 139,
+    "with_date": 136,
+    "with_likes": 114,
+    "transcripts": 0
+   },
+   "141-390": {
+    "total": 250,
+    "with_id": 250,
+    "with_title": 250,
+    "with_date": 246,
+    "with_likes": 45,
+    "transcripts": 9
+   },
+   "391-623": {
+    "total": 233,
+    "with_id": 227,
+    "with_title": 227,
+    "with_date": 223,
+    "with_likes": 168,
+    "transcripts": 2
+   },
+   "624-813": {
+    "total": 190,
+    "with_id": 190,
+    "with_title": 190,
+    "with_date": 190,
+    "with_likes": 189,
+    "transcripts": 189
+   },
+   "814-873": {
+    "total": 60,
+    "with_id": 60,
+    "with_title": 60,
+    "with_date": 60,
+    "with_likes": 60,
+    "transcripts": 60
+   },
+   "874-1076": {
+    "total": 203,
+    "with_id": 203,
+    "with_title": 203,
+    "with_date": 203,
+    "with_likes": 203,
+    "transcripts": 0
+   },
+   "1077-1237": {
+    "total": 161,
+    "with_id": 161,
+    "with_title": 161,
+    "with_date": 161,
+    "with_likes": 161,
+    "transcripts": 0
+   }
+  },
+  "missing_id_ranges": [
+   [
+    108,
+    108
+   ],
+   [
+    391,
+    396
+   ]
+  ],
+  "rough_total_scored": 976,
+  "grade_counts": {
+   "A-干货/系统级": 115,
+   "B-实盘关键/方法": 183,
+   "C-日常复盘": 678
+  },
+  "alignment_2026_12_17": {
+   "offset_new_cards": 83,
+   "backfilled": 65,
+   "articles": [
+    12,
+    53
+   ],
+   "extra_cards_not_in_ledger": [
+    {
+     "pos": 130,
+     "id": "7694177844608367439",
+     "title": "10月8日中午开门第一天就37开头#交易认知破局 #投资理财干货分享 #零基础看懂财经 #提升交易认知 #用大白话讲解财经知识",
+     "time": "2026-10-08 14:19"
+    },
+    {
+     "pos": 140,
+     "id": "7690876016952507234",
+     "title": "9月29日逻辑说完估计又被其他博主普及了 这个视频收藏好，我很少说底层逻辑的#用大白话讲解财经知识 #零基础看懂财经 #一本正经说干货 #财经知识 #金融",
+     "time": "2026-09-29 16:46"
+    }
+   ],
+   "new_unwatched_top": 83,
+   "homepage_works": 1326
+  },
+  "alignment_2026_12_17_r2": {
+   "cards": "151-220",
+   "backfilled": 48,
+   "ranges": "66-92,96-99,101-105,109-120",
+   "number_108": "推定空位(底稿窗口二十三:第108条重数为第109条;108-120共13编号仅12张卡),未回填",
+   "extra_cards_not_in_ledger": [
+    {
+     "pos": 178,
+     "id": "7684534671602244800",
+     "title": "说下短线交易十死0生，短线要有极强的理解力和执行力，交易纪律#主打一个实话实说 #金融#财经#短线交易 #股市",
+     "time": "2026-09-13 16:00"
+    },
+    {
+     "pos": 180,
+     "id": "7684622312137985856",
+     "title": "干货，短线的止损纪律#短线交易 #自行止损#股市#股票#金融",
+     "time": "2026-09-12 20:19"
+    },
+    {
+     "pos": 181,
+     "id": "7684584980069062056",
+     "title": "置顶了视频#金融#大科技#股市#股票#财经",
+     "time": "2026-09-12 19:58"
+    },
+    {
+     "pos": 182,
+     "id": "7684578939947242191",
+     "title": "回复评论区搞笑的问题#金融#财经#股市#股票#股民",
+     "time": "2026-09-12 17:31"
+    },
+    {
+     "pos": 183,
+     "id": "7684472661708005056",
+     "title": "会见到37开头 9月12日周末复盘下周预期#短线交易  #股票 #股票投资分享 #cpi数据 #股市",
+     "time": "2026-09-12 10:38"
+    }
+   ],
+   "note": "181置顶/182回复/183 9月12日周末底稿有观看记录但编号体系未纳入,与94号两ID冲突相关;178短线十死0生/180止损纪律底稿未见编号记录"
+  }
+ },
+ "conflicts": [
+  {
+   "type": "same_number_multi_id",
+   "number": 94,
+   "ids": [
+    "7684261025033907444",
+    "7684472661708005056"
+   ],
+   "sources": [
+    [
+     "ledger_pingpu",
+     317,
+     "7684261025033907444"
+    ],
+    [
+     "ledger_di",
+     311,
+     "7684472661708005056"
+    ]
+   ]
+  }
+ ],
+ "dup_ids": {}
+}
