@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>野人蒸馏进度看板</title>
+    <script id="hatch-space-target">
+      (() => {
+        const params = new URLSearchParams(location.hash.slice(1));
+        const root = document.documentElement;
+        if (params.get("hatch_target") === "tv") root.dataset.hatchTarget = "tv";
+        const widget = params.get("hatch_view") === "widget";
+        root.dataset.hatchView = widget ? "widget" : "app";
+        if (widget) {
+          root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+          root.dataset.hatchInstance = params.get("hatch_instance") || "";
+          const sizes = ["small", "medium", "large", "watch", "watch_round"];
+          root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+          const style = document.createElement("style");
+          style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+          document.head.prepend(style);
+        }
+      })();
+    </script>
+    <style>
+      :root {
+        --paper: #faf9f6;
+        --ink: #1a1a18;
+        --ink-2: #55534c;
+        --ink-3: #8a877d;
+        --rule: #ddd9cf;
+        --rule-strong: #1a1a18;
+        --bar-track: #e7e3d8;
+        --bar-fill: #1a1a18;
+        --hit: #1e7a3c;
+        --miss: #b3261e;
+        --partial: #9a6a00;
+        --chip-bg: #f0ede4;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #161614;
+          --ink: #ece9e0;
+          --ink-2: #b3b0a6;
+          --ink-3: #7d7a71;
+          --rule: #33322d;
+          --rule-strong: #ece9e0;
+          --bar-track: #2c2b27;
+          --bar-fill: #ece9e0;
+          --hit: #4cc38a;
+          --miss: #ff8a80;
+          --partial: #e0a83c;
+          --chip-bg: #23231f;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+      .page {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 40px 24px 56px;
+      }
+
+      /* ---------- 头条数字 ---------- */
+      .lead h1 {
+        font-size: 21px;
+        font-weight: 600;
+        margin: 0 0 4px;
+        letter-spacing: 0.01em;
+      }
+      .lead .sub {
+        color: var(--ink-2);
+        font-size: 14px;
+        margin: 0 0 28px;
+      }
+      .bignum {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+      }
+      .bignum .watched {
+        font-size: 84px;
+        line-height: 1;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+      }
+      .bignum .of {
+        font-size: 26px;
+        color: var(--ink-2);
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+      }
+      .bignum .pct {
+        font-size: 26px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .bar {
+        margin-top: 18px;
+        height: 10px;
+        background: var(--bar-track);
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      .bar > i {
+        display: block;
+        height: 100%;
+        width: 65.4%;
+        background: var(--bar-fill);
+        border-radius: 5px;
+      }
+      .bar-note {
+        margin-top: 8px;
+        font-size: 13px;
+        color: var(--ink-3);
+      }
+      .statrow {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        margin-top: 30px;
+        border-top: 2px solid var(--rule-strong);
+      }
+      .stat {
+        padding: 18px 20px 4px 0;
+      }
+      .stat + .stat { padding-left: 24px; border-left: 1px solid var(--rule); }
+      .stat .n {
+        font-size: 44px;
+        line-height: 1.1;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .stat .n small { font-size: 18px; font-weight: 500; color: var(--ink-2); margin-left: 4px; }
+      .stat .lbl { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+
+      /* ---------- 章节 ---------- */
+      section { margin-top: 48px; }
+      section > h2 {
+        font-size: 19px;
+        font-weight: 600;
+        margin: 0 0 6px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--rule-strong);
+      }
+      section p { margin: 12px 0 0; }
+      .muted { color: var(--ink-2); }
+
+      /* 批次表 */
+      .batches {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: var(--rule);
+        border: 1px solid var(--rule);
+        margin-top: 16px;
+      }
+      .batch {
+        background: var(--paper);
+        padding: 12px 14px;
+      }
+      .batch .b { font-size: 13px; color: var(--ink-2); }
+      .batch .c { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.25; }
+      .batch .c small { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+
+      /* 编号 chips */
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .chip {
+        background: var(--chip-bg);
+        border-radius: 6px;
+        padding: 5px 11px;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      /* 预测验证 */
+      .verdict { margin-top: 20px; }
+      .verdict:first-of-type { margin-top: 14px; }
+      .verdict .vhead {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 16px;
+      }
+      .verdict .vhead .cnt { font-variant-numeric: tabular-nums; }
+      .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; align-self: center; }
+      .dot.hit { background: var(--hit); }
+      .dot.miss { background: var(--miss); }
+      .dot.partial { background: var(--partial); }
+      .vlabel.hit { color: var(--hit); }
+      .vlabel.miss { color: var(--miss); }
+      .vlabel.partial { color: var(--partial); }
+      .verdict ul { margin: 8px 0 0; padding-left: 22px; }
+      .verdict li { margin: 3px 0; }
+      .verdict li .arr { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+      /* 七支柱 */
+      .pillars { list-style: none; margin: 14px 0 0; padding: 0; counter-reset: pillar; }
+      .pillars li {
+        counter-increment: pillar;
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        padding: 11px 2px;
+        border-bottom: 1px solid var(--rule);
+        font-size: 17px;
+        font-weight: 500;
+      }
+      .pillars li:last-child { border-bottom: none; }
+      .pillars li::before {
+        content: counter(pillar, cjk-ideographic);
+        color: var(--ink-3);
+        font-size: 14px;
+        flex: none;
+        width: 20px;
+      }
+
+      /* 卡点 / 接下来 */
+      .fact { margin-top: 12px; }
+      .fact dt { font-size: 13px; color: var(--ink-3); margin-top: 14px; }
+      .fact dd { margin: 2px 0 0; font-size: 16px; }
+      .fact dd .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+      footer {
+        margin-top: 56px;
+        padding-top: 16px;
+        border-top: 1px solid var(--rule);
+        font-size: 13px;
+        color: var(--ink-3);
+        line-height: 1.8;
+      }
+
+      @media (max-width: 480px) {
+        .page { padding: 28px 18px 44px; }
+        .bignum .watched { font-size: 64px; }
+        .bignum .of, .bignum .pct { font-size: 21px; }
+        .stat .n { font-size: 36px; }
+        .batches { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      /* ---------- TV ---------- */
+      html[data-hatch-target="tv"] .page { max-width: 1200px; padding-top: 64px; }
+      html[data-hatch-target="tv"] .bignum .watched { font-size: 130px; }
+      html[data-hatch-target="tv"] body { font-size: 19px; }
+
+      /* ---------- Widget ---------- */
+      .widget { display: none; }
+      html[data-hatch-view="widget"] .page { display: none; }
+      html[data-hatch-view="widget"] .widget {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        padding: 16px 12px 12px;
+        color: var(--ink);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      }
+      html[data-hatch-view="widget"] body { background: transparent; padding-bottom: 0; }
+      .w-title { font-size: 12px; color: var(--ink-2); margin: 0 0 2px; }
+      .widget p { margin-top: 0; margin-bottom: 0; }
+      .w-big { font-size: 30px; line-height: 34px; font-weight: 500; font-variant-numeric: tabular-nums; margin: 0; }
+      .w-big .of { font-size: 16px; color: var(--ink-2); font-weight: 400; }
+      .w-pct { font-size: 22px; line-height: 28px; font-weight: 500; font-variant-numeric: tabular-nums; }
+      .w-line { font-size: 14px; line-height: 20px; color: var(--ink-2); margin-top: 4px; }
+      .w-line b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+      .w-bar { height: 6px; background: var(--bar-track); border-radius: 3px; overflow: hidden; margin-top: 10px; }
+      .w-bar > i { display: block; height: 100%; width: 65.4%; background: var(--bar-fill); }
+      .w-extra { display: none; }
+      html[data-hatch-size="medium"] .w-extra.med,
+      html[data-hatch-size="large"] .w-extra.med,
+      html[data-hatch-size="large"] .w-extra.lg { display: block; }
+      html[data-hatch-size="large"] .w-big { font-size: 48px; line-height: 52px; }
+      html[data-hatch-size="large"] .widget { justify-content: flex-start; padding-top: 20px; }
+      html[data-hatch-size="watch"] .widget,
+      html[data-hatch-size="watch_round"] .widget { align-items: center; text-align: center; }
+      @media (prefers-color-scheme: dark) {
+        html[data-hatch-size="watch"] .widget, html[data-hatch-size="watch_round"] .widget { color: #ece9e0; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <!-- 头条 -->
+      <div class="lead">
+        <h1>全能的野人 · 交易系统蒸馏进度</h1>
+        <p class="sub">主页视频逐条观看与记录，交易系统与交易记录蒸馏中</p>
+        <div class="bignum">
+          <span class="watched">812</span>
+          <span class="of">/ 1241 条已看完</span>
+          <span class="pct">65.4%</span>
+        </div>
+        <div class="bar" role="img" aria-label="已看完 812 条，共 1241 条，完成 65.4%"><i></i></div>
+        <p class="bar-note">还剩 429 条未看</p>
+        <div class="statrow">
+          <div class="stat">
+            <div class="n">70<small>条</small></div>
+            <div class="lbl">完整细度记录（逐字稿级别）</div>
+          </div>
+          <div class="stat">
+            <div class="n">742<small>条</small></div>
+            <div class="lbl">粗记录（待补逐字稿）</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 逐字稿补齐 -->
+      <section>
+        <h2>逐字稿补齐</h2>
+        <p>754–812 区间已全部补完逐字稿。六批补齐共 <strong>55 条</strong>：</p>
+        <div class="batches">
+          <div class="batch"><div class="b">第一批</div><div class="c">12<small> 条</small></div></div>
+          <div class="batch"><div class="b">第二批</div><div class="c">10<small> 条</small></div></div>
+          <div class="batch"><div class="b">第三批</div><div class="c">3<small> 条</small></div></div>
+          <div class="batch"><div class="b">第四批</div><div class="c">10<small> 条</small></div></div>
+          <div class="batch"><div class="b">第五批</div><div class="c">10<small> 条</small></div></div>
+          <div class="batch"><div class="b">第六批</div><div class="c">10<small> 条</small></div></div>
+        </div>
+        <p class="muted">另有 15 条更早完成的逐字稿：</p>
+        <div class="chips">
+          <span class="chip">809</span>
+          <span class="chip">810</span>
+          <span class="chip">811</span>
+          <span class="chip">812</span>
+          <span class="chip">297</span>
+          <span class="chip">300</span>
+          <span class="chip">162</span>
+          <span class="chip">163</span>
+          <span class="chip">192</span>
+          <span class="chip">141</span>
+          <span class="chip">180</span>
+          <span class="chip">389</span>
+          <span class="chip">340</span>
+          <span class="chip">聊技术第 32 集</span>
+          <span class="chip">聊技术第 35 集</span>
+        </div>
+      </section>
+
+      <!-- 预测验证 -->
+      <section>
+        <h2>预测验证（七组已结案）</h2>
+        <div class="verdict">
+          <div class="vhead"><span class="dot hit"></span><span class="vlabel hit">命中</span><span class="cnt">4 组</span></div>
+          <ul>
+            <li><span class="arr">810 → 809</span> 阿里财报</li>
+            <li><span class="arr">163 → 162</span> CPI 符合预期</li>
+            <li><span class="arr">811 → 806</span> 护盘日</li>
+            <li><span class="arr">758 / 759 → 754</span> 周一弱势切抱团（海峡、商业航天、核电）</li>
+          </ul>
+        </div>
+        <div class="verdict">
+          <div class="vhead"><span class="dot miss"></span><span class="vlabel miss">证伪</span><span class="cnt">2 组</span></div>
+          <ul>
+            <li><span class="arr">297 / 300</span> 美联储鸽派判断</li>
+            <li><span class="arr">776 → 775</span> 渣男冲关</li>
+          </ul>
+        </div>
+        <div class="verdict">
+          <div class="vhead"><span class="dot partial"></span><span class="vlabel partial">部分兑现</span><span class="cnt">1 组</span></div>
+          <ul>
+            <li><span class="arr">192</span> 变盘信号</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 交易系统七支柱 -->
+      <section>
+        <h2>交易系统七支柱</h2>
+        <ol class="pillars">
+          <li>预期管理</li>
+          <li>情绪周期</li>
+          <li>仓位风控</li>
+          <li>主线龙头</li>
+          <li>命名战法</li>
+          <li>退出纪律</li>
+          <li>低吸与套利</li>
+        </ol>
+      </section>
+
+      <!-- 当前卡点 -->
+      <section>
+        <h2>当前卡点</h2>
+        <dl class="fact">
+          <dt>当前断点</dt>
+          <dd>第 <span class="num">812</span> 条「11月25日中午12点」</dd>
+          <dt>未完成的下一条</dt>
+          <dd>第 <span class="num">813</span> 条「11月25日早上盘前复盘」（时长 <span class="num">01:16</span>，<span class="num">2492</span> 赞）</dd>
+          <dt>卡住的原因</dt>
+          <dd>抖音验证码拦截，未能打开观看；等用户过验证码，或直接发来该视频链接后继续。第 813 条未计入已看完。</dd>
+        </dl>
+      </section>
+
+      <!-- 接下来 -->
+      <section>
+        <h2>接下来</h2>
+        <dl class="fact">
+          <dt>下一批逐字稿补齐</dt>
+          <dd>今晚 <span class="num">21:00</span> 左右自动进行，继续往更早的视频倒推</dd>
+          <dt>免费额度重置</dt>
+          <dd><span class="num">2026-12-08 23:35</span></dd>
+        </dl>
+      </section>
+
+      <footer>
+        数据截至 2026-12-08 20:47。完整内容见《野人蒸馏中期文档-逐字稿补齐版》。<br />
+        数字口径：已看完按实际播过条数；完整细度仅指逐字稿级别。
+      </footer>
+    </main>
+
+    <!-- Widget 视图 -->
+    <section class="widget" aria-label="野人蒸馏进度">
+      <p class="w-title">野人蒸馏 · 已看完</p>
+      <p class="w-big">812 <span class="of">/ 1241 条</span></p>
+      <p class="w-pct">65.4%</p>
+      <div class="w-bar"><i></i></div>
+      <p class="w-line w-extra med">逐字稿 <b>70 条</b> · 粗记录 <b>742 条</b></p>
+      <p class="w-line w-extra lg">卡点：第 813 条等过验证码，未计入已看完</p>
+    </section>
+  </body>
+</html>
