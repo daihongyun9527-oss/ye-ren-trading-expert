@@ -1,6 +1,8 @@
-# Ye Ren Trading Expert
+# 全量蒸馏版本全能的野人
 
-**A source-backed A-share short-term trading expert and installable WorkBuddy Agent package**, distilled from the complete user-provided corpus of the Douyin creator 全能的野人.
+**全量蒸馏版本全能的野人** —— 基于「全能的野人」用户提供全量语料蒸馏的 **A 股短线选股审美、交易纪律、个股观察与复盘专家包**，支持 WorkBuddy Agent 安装，内嵌独立 Skill 与完整语料。
+
+> English: **Ye Ren Trading Expert (Full Distillation Edition)** — a source-backed A-share short-term trading expert and installable WorkBuddy Agent package, distilled from the complete user-provided corpus of the Douyin creator 全能的野人.
 
 > **Identity and risk notice:** This is an AI analysis package based on a historical public-content corpus. It is not the creator, does not represent the creator's current trades, and does not promise returns or win rates. It is not investment advice.
 
@@ -72,7 +74,7 @@ The original code, authored documentation, and packaging structure in this repos
 
 ### 项目简介
 
-这是一个基于用户提供的「全能的野人」抖音作品蒸馏资料构建的 **A 股短线选股审美、交易纪律、个股观察与复盘专家包**，支持 WorkBuddy Agent 安装；内嵌独立 Skill 与全量用户提供语料。
+「全量蒸馏版本全能的野人」是基于用户提供的「全能的野人」抖音作品蒸馏资料构建的 **A 股短线选股审美、交易纪律、个股观察与复盘专家包**，支持 WorkBuddy Agent 安装；内嵌独立 Skill 与全量用户提供语料。
 
 > **身份与风险声明：** 本项目是基于历史公开内容语料的 AI 分析包，不是博主本人，不代表博主实时持仓或观点，不承诺收益或胜率，不构成投资建议。
 
