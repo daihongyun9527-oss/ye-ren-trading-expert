@@ -1,0 +1,190 @@
+{
+  "ok": true,
+  "pdf": "/home/hatch/workspace/goals/quan-neng-de-ye-ren-trading-system-distillation/files/ye-ren-zhong-qi-zheng-liu-bao-gao/ye-ren-zhong-qi-zheng-liu-bao-gao.pdf",
+  "pages": 0,
+  "pngs": [],
+  "fonts": {
+    "missing": [],
+    "unused": [],
+    "used": [
+      "Noto Sans CJK SC"
+    ],
+    "expected": [
+      "Noto Sans CJK SC:400",
+      "Noto Sans CJK SC:700"
+    ]
+  },
+  "overflow": [],
+  "text_floor": [
+    {
+      "index": 0,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 13,
+          "max_node_chars": 12,
+          "sample": "全能的野人 · 中期蒸馏报告"
+        },
+        {
+          "pt": 9,
+          "chars": 81,
+          "max_node_chars": 32,
+          "sample": "已实际播过条数，约占 64.9%；剩余约 436 条未看"
+        },
+        {
+          "pt": 10,
+          "chars": 105,
+          "max_node_chars": 41,
+          "sample": "中期报告 · 非最终稿"
+        },
+        {
+          "pt": 10.5,
+          "chars": 438,
+          "max_node_chars": 171,
+          "sample": "这份中期报告要回答一个问题：已经播过的 805 条，到底能不能蒸馏出东西。答案分"
+        },
+        {
+          "pt": 15.5,
+          "chars": 24,
+          "max_node_chars": 24,
+          "sample": "先说结论：系统那一半能蒸馏，逐字稿那一半现在不能"
+        },
+        {
+          "pt": 20,
+          "chars": 16,
+          "max_node_chars": 9,
+          "sample": "805 / 1,241"
+        },
+        {
+          "pt": 27,
+          "chars": 15,
+          "max_node_chars": 9,
+          "sample": "全能的野人交易系统"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 13,
+          "max_node_chars": 12,
+          "sample": "全能的野人 · 中期蒸馏报告"
+        },
+        {
+          "pt": 10,
+          "chars": 336,
+          "max_node_chars": 51,
+          "sample": "项目"
+        },
+        {
+          "pt": 10.5,
+          "chars": 356,
+          "max_node_chars": 128,
+          "sample": "章节摘要："
+        },
+        {
+          "pt": 12,
+          "chars": 9,
+          "max_node_chars": 9,
+          "sample": "现有记录的证据构成"
+        },
+        {
+          "pt": 15.5,
+          "chars": 17,
+          "max_node_chars": 17,
+          "sample": "进度与证据等级：两个数字必须分开看"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 13,
+          "max_node_chars": 12,
+          "sample": "全能的野人 · 中期蒸馏报告"
+        },
+        {
+          "pt": 10,
+          "chars": 547,
+          "max_node_chars": 78,
+          "sample": "支柱"
+        },
+        {
+          "pt": 10.5,
+          "chars": 215,
+          "max_node_chars": 112,
+          "sample": "以下七根支柱由 805 条台账归纳。支柱按反复出现的程度排序：出现频次越高，越接"
+        },
+        {
+          "pt": 15.5,
+          "chars": 21,
+          "max_node_chars": 21,
+          "sample": "交易系统骨架：预期先行，情绪定仓，退潮离场"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 13,
+          "max_node_chars": 12,
+          "sample": "全能的野人 · 中期蒸馏报告"
+        },
+        {
+          "pt": 9,
+          "chars": 73,
+          "max_node_chars": 73,
+          "sample": "本报告基于截至 2026 年 11 月 18 日的工作台账生成；频次为台账提及次"
+        },
+        {
+          "pt": 10,
+          "chars": 231,
+          "max_node_chars": 78,
+          "sample": "事项"
+        },
+        {
+          "pt": 10.5,
+          "chars": 571,
+          "max_node_chars": 86,
+          "sample": "中期阶段只能给出初步观察，系统性的预测验证须待全量看完后统一结算。目前台账中已确"
+        },
+        {
+          "pt": 15.5,
+          "chars": 37,
+          "max_node_chars": 17,
+          "sample": "一致性与预测验证：有认错，也有晒亏"
+        }
+      ]
+    }
+  ],
+  "image_resolution": [
+    {
+      "index": 0,
+      "images": []
+    },
+    {
+      "index": 1,
+      "images": []
+    },
+    {
+      "index": 2,
+      "images": []
+    },
+    {
+      "index": 3,
+      "images": []
+    }
+  ],
+  "geometry": {
+    "failures": [],
+    "advisories": []
+  },
+  "gate_failures": [],
+  "advisories": []
+}
