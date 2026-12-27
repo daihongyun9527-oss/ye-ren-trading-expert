@@ -1,0 +1,281 @@
+{
+  "ok": true,
+  "url": "https://artifact-capture.invalid/spaces/v2/hatch-audit-3eb767b5-c995-4308-86d0-983d1f04034c/",
+  "duration_ms": 10054.981081,
+  "output_dir": "/home/hatch/workspace/ts-spaces/ye-ren-zheng-liu-jin-du-kan-ban/audits/2026-12-08T12-49-45Z-155751330",
+  "nav_status": 200,
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "screenshot_path": "/home/hatch/workspace/ts-spaces/ye-ren-zheng-liu-jin-du-kan-ban/audits/2026-12-08T12-49-45Z-155751330/screenshot.png",
+      "fullpage_screenshot_path": "/home/hatch/workspace/ts-spaces/ye-ren-zheng-liu-jin-du-kan-ban/audits/2026-12-08T12-49-45Z-155751330/screenshot-full.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "screenshot_path": "/home/hatch/workspace/ts-spaces/ye-ren-zheng-liu-jin-du-kan-ban/audits/2026-12-08T12-49-45Z-155751330/screenshot-mobile.png"
+    }
+  },
+  "targets": [
+    {
+      "name": "widget-small",
+      "color_scheme": "light",
+      "width": 168,
+      "height": 168,
+      "screenshot_path": "/home/hatch/workspace/ts-spaces/ye-ren-zheng-liu-jin-du-kan-ban/audits/2026-12-08T12-49-45Z-155751330/screenshot-widget-small.png",
+      "scroll_x_px": 0,
+      "scroll_y_px": 0,
+      "outside": [],
+      "focused": null,
+      "low_contrast": [],
+      "opaque_background": null,
+      "control_count": 0,
+      "controls": [],
+      "small_text": [],
+      "clipped": [],
+      "error": null
+    },
+    {
+      "name": "widget-medium",
+      "color_scheme": "light",
+      "width": 360,
+      "height": 168,
+      "screenshot_path": "/home/hatch/workspace/ts-spaces/ye-ren-zheng-liu-jin-du-kan-ban/audits/2026-12-08T12-49-45Z-155751330/screenshot-widget-medium.png",
+      "scroll_x_px": 0,
+      "scroll_y_px": 0,
+      "outside": [
+        {
+          "selector": "p.w-line.w-extra",
+          "text": "逐字稿"
+        },
+        {
+          "selector": "b",
+          "text": "70 条"
+        },
+        {
+          "selector": "b",
+          "text": "742 条"
+        }
+      ],
+      "focused": null,
+      "low_contrast": [],
+      "opaque_background": null,
+      "control_count": 0,
+      "controls": [],
+      "small_text": [],
+      "clipped": [],
+      "error": null
+    },
+    {
+      "name": "widget-large",
+      "color_scheme": "light",
+      "width": 360,
+      "height": 360,
+      "screenshot_path": "/home/hatch/workspace/ts-spaces/ye-ren-zheng-liu-jin-du-kan-ban/audits/2026-12-08T12-49-45Z-155751330/screenshot-widget-large.png",
+      "scroll_x_px": 0,
+      "scroll_y_px": 0,
+      "outside": [],
+      "focused": null,
+      "low_contrast": [],
+      "opaque_background": null,
+      "control_count": 0,
+      "controls": [],
+      "small_text": [],
+      "clipped": [],
+      "error": null
+    },
+    {
+      "name": "widget-small",
+      "color_scheme": "dark",
+      "width": 168,
+      "height": 168,
+      "screenshot_path": "/home/hatch/workspace/ts-spaces/ye-ren-zheng-liu-jin-du-kan-ban/audits/2026-12-08T12-49-45Z-155751330/screenshot-widget-small-dark.png",
+      "scroll_x_px": 0,
+      "scroll_y_px": 0,
+      "outside": [],
+      "focused": null,
+      "low_contrast": [],
+      "opaque_background": null,
+      "control_count": 0,
+      "controls": [],
+      "small_text": [],
+      "clipped": [],
+      "error": null
+    },
+    {
+      "name": "widget-medium",
+      "color_scheme": "dark",
+      "width": 360,
+      "height": 168,
+      "screenshot_path": "/home/hatch/workspace/ts-spaces/ye-ren-zheng-liu-jin-du-kan-ban/audits/2026-12-08T12-49-45Z-155751330/screenshot-widget-medium-dark.png",
+      "scroll_x_px": 0,
+      "scroll_y_px": 0,
+      "outside": [
+        {
+          "selector": "p.w-line.w-extra",
+          "text": "逐字稿"
+        },
+        {
+          "selector": "b",
+          "text": "70 条"
+        },
+        {
+          "selector": "b",
+          "text": "742 条"
+        }
+      ],
+      "focused": null,
+      "low_contrast": [],
+      "opaque_background": null,
+      "control_count": 0,
+      "controls": [],
+      "small_text": [],
+      "clipped": [],
+      "error": null
+    },
+    {
+      "name": "widget-large",
+      "color_scheme": "dark",
+      "width": 360,
+      "height": 360,
+      "screenshot_path": "/home/hatch/workspace/ts-spaces/ye-ren-zheng-liu-jin-du-kan-ban/audits/2026-12-08T12-49-45Z-155751330/screenshot-widget-large-dark.png",
+      "scroll_x_px": 0,
+      "scroll_y_px": 0,
+      "outside": [],
+      "focused": null,
+      "low_contrast": [],
+      "opaque_background": null,
+      "control_count": 0,
+      "controls": [],
+      "small_text": [],
+      "clipped": [],
+      "error": null
+    }
+  ],
+  "mobile_layout": {
+    "viewport_width": 390,
+    "scroll_width": 390,
+    "overflow_px": 0,
+    "widest_selector": null,
+    "verdict": "pass"
+  },
+  "horizontal_scrollers": [],
+  "unreachable_controls": {
+    "desktop": [],
+    "mobile": []
+  },
+  "clipped": {
+    "desktop": [],
+    "mobile": []
+  },
+  "images": {
+    "total": 0,
+    "broken": [],
+    "duplicate": [],
+    "unstable": [],
+    "failed_requests": [],
+    "external_blocked": {
+      "count": 0,
+      "sample": []
+    },
+    "sample_urls": [],
+    "verdict": "pass"
+  },
+  "text_issues": [],
+  "console_errors": [],
+  "console_warnings": [],
+  "external_fetch_failures": 0,
+  "external_fetch_failure_samples": [],
+  "blocked_requests": [],
+  "external_requests": [],
+  "external_requests_dropped": 0,
+  "external_requests_dropped_data_bearing": 0,
+  "transport_ledger_active": true,
+  "egress_lockdown": true,
+  "transport_connections": [
+    {
+      "host": "artifact-capture.invalid",
+      "port": 443,
+      "connects": 8,
+      "bytes_up": 15936,
+      "bytes_down": 18657
+    }
+  ],
+  "transport_udp_attempts": 0,
+  "transport_overflow": 0,
+  "unexplained_transport_hosts": [],
+  "broken_assets": [],
+  "blocked_affordances": [],
+  "interactive_nodes": 0,
+  "aria_snapshot": "- main:\n  - heading \"全能的野人 · 交易系统蒸馏进度\" [level=1]\n  - paragraph: 主页视频逐条观看与记录，交易系统与交易记录蒸馏中\n  - text: 812 / 1241 条已看完 65.4%\n  - img \"已看完 812 条，共 1241 条，完成 65.4%\"\n  - paragraph: 还剩 429 条未看\n  - text: 70条 完整细度记录（逐字稿级别） 742条 粗记录（待补逐字稿）\n  - heading \"逐字稿补齐\" [level=2]\n  - paragraph:\n    - text: 754–812 区间已全部补完逐字稿。六批补齐共\n    - strong: 55 条\n    - text: ：\n  - text: 第一批 12 条 第二批 10 条 第三批 3 条 第四批 10 条 第五批 10 条 第六批 10 条\n  - paragraph: 另有 15 条更早完成的逐字稿：\n  - text: 809 810 811 812 297 300 162 163 192 141 180 389 340 聊技术第 32 集 聊技术第 35 集\n  - heading \"预测验证（七组已结案）\" [level=2]\n  - text: 命中 4 组\n  - list:\n    - listitem: 810 → 809 阿里财报\n    - listitem: 163 → 162 CPI 符合预期\n    - listitem: 811 → 806 护盘日\n    - listitem: 758 / 759 → 754 周一弱势切抱团（海峡、商业航天、核电）\n  - text: 证伪 2 组\n  - list:\n    - listitem: 297 / 300 美联储鸽派判断\n    - listitem: 776 → 775 渣男冲关\n  - text: 部分兑现 1 组\n  - list:\n    - listitem: 192 变盘信号\n  - heading \"交易系统七支柱\" [level=2]\n  - list:\n    - listitem: 预期管理\n    - listitem: 情绪周期\n    - listitem: 仓位风控\n    - listitem: 主线龙头\n    - listitem: 命名战法\n    - listitem: 退出纪律\n    - listitem: 低吸与套利\n  - heading \"当前卡点\" [level=2]\n  - term: 当前断点\n  - definition: 第 812 条「11月25日中午12点」\n  - term: 未完成的下一条\n  - definition: 第 813 条「11月25日早上盘前复盘」（时长 01:16，2492 赞）\n  - term: 卡住的原因\n  - definition: 抖音验证码拦截，未能打开观看；等用户过验证码，或直接发来该视频链接后继续。第 813 条未计入已看完。\n  - heading \"接下来\" [level=2]\n  - term: 下一批逐字稿补齐\n  - definition: 今晚 21:00 左右自动进行，继续往更早的视频倒推\n  - term: 免费额度重置\n  - definition: 2026-12-08 23:35\n  - text: 数据截至 2026-12-08 20:47。完整内容见《野人蒸馏中期文档-逐字稿补齐版》。 数字口径：已看完按实际播过条数；完整细度仅指逐字稿级别。",
+  "document_text": {
+    "path": "/home/hatch/workspace/ts-spaces/ye-ren-zheng-liu-jin-du-kan-ban/audits/2026-12-08T12-49-45Z-155751330/document-text.txt",
+    "chars": 931,
+    "truncated": false,
+    "visible_words": 135
+  },
+  "audit_session_id": "8f8e29ec-22ec-4777-99ff-f6ee27a647d7",
+  "readiness": {
+    "desktop": {
+      "settled": true,
+      "settle_ms": 505,
+      "in_flight": null,
+      "network_idle": true,
+      "retried": false
+    },
+    "mobile": {
+      "settled": true,
+      "settle_ms": 506,
+      "in_flight": null,
+      "network_idle": true,
+      "retried": false
+    }
+  },
+  "color_scheme": {
+    "declared": "light dark",
+    "media_dependent": null,
+    "dark_frame": false
+  },
+  "mobile_ms": 1614.3284860000003,
+  "cold_launch_ms": 1893.2309180000002,
+  "desktop_ms": 1906.046749,
+  "quality_probes_telemetry": {
+    "probes_measured": true,
+    "probes_desktop_complete": true,
+    "probes_mobile_complete": true,
+    "probes_timed_out": false,
+    "probes_surfaced": false,
+    "probes_ms": 63,
+    "contrast_light_count": 2,
+    "contrast_dark_count": 1,
+    "mobile_small_text_count": 0,
+    "mobile_small_targets_count": 0,
+    "unnamed_controls_count": 0,
+    "unlabeled_inputs_count": 0,
+    "hidden_focus_outline_count": 0,
+    "broken_local_images_count": 0,
+    "narrow_column": true,
+    "width_utilization_pct": 53,
+    "wide_inputs_count": 0,
+    "raw_emoji_tofu_count": 0,
+    "clickable_non_semantic_count": 0,
+    "tablet_overflow_px": 0,
+    "landscape_overflow_px": 0,
+    "landscape_header_ratio_pct": 0,
+    "ui_alignment_leads_count": 0,
+    "blocking_defect_count": 3
+  },
+  "browser_launches": 1,
+  "audit_path": "shared-concurrent",
+  "diagnostics": {
+    "audit_path": "shared-concurrent",
+    "concurrent_ran": true,
+    "concurrent_desktop_retry": false,
+    "concurrent_mobile_retry": false,
+    "shared_launch_failed": false,
+    "nav_retries": 0,
+    "settle_retries": 0,
+    "mobile_overflow_px": 0
+  }
+}
