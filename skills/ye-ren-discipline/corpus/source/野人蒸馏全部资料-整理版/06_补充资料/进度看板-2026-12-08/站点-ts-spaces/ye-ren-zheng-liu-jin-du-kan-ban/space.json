@@ -1,0 +1,14 @@
+{
+  "description": "A progress dashboard for the Quan Neng De Ye Ren trading-system distillation project, showing how many videos have been watched, how many verbatim transcripts are done, and what is still blocked.",
+  "entry": "index.html",
+  "managedCronJobs": [],
+  "name": "野人蒸馏进度看板",
+  "platformVersion": 15,
+  "runtime": "static",
+  "slug": "ye-ren-zheng-liu-jin-du-kan-ban",
+  "targets": [
+    "mobile",
+    "desktop",
+    "widget"
+  ]
+}
