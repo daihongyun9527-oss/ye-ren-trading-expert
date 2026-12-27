@@ -1,0 +1,8 @@
+{
+  "schema_version": "hatch.probe_ui_session.v1",
+  "socket": "/home/hatch/workspace/ts-spaces/ye-ren-zheng-liu-jin-du-kan-ban/.harness/probe-ui/sock",
+  "slug": "ye-ren-zheng-liu-jin-du-kan-ban",
+  "url": "https://artifact-capture.invalid/spaces/v2/hatch-audit-df0d8061-08c1-4e4b-8640-07ceae75c54d/",
+  "audit_session_id": "7dc96522-6bf2-4d18-8d9e-bead50e1b17a",
+  "pid": 7584
+}
