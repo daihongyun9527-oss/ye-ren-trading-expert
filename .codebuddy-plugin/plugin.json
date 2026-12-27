@@ -1,0 +1,63 @@
+{
+  "name": "ye-ren-trading-expert",
+  "version": "1.1.0",
+  "description": "A-share short-term trading discipline and stock-aesthetics expert with full corpus transcripts, local deterministic K-line analysis, and cross-checked external-method provenance.",
+  "author": {
+    "name": "戴鸿运"
+  },
+  "agents": [
+    "./agents/ye-ren-trading-expert.md"
+  ],
+  "skills": [
+    "./skills/ye-ren-discipline"
+  ],
+  "expertType": "agent",
+  "agentName": "ye-ren-trading-expert",
+  "displayName": {
+    "en": "Ye Ren Trading System",
+    "zh": "野人交易体系"
+  },
+  "profession": {
+    "en": "A-Share Short-Term Discipline and Aesthetics Analyst",
+    "zh": "A股短线纪律与审美分析师"
+  },
+  "displayDescription": {
+    "en": "Applies Ye Ren's distilled aesthetics, market-regime, leadership, and trading discipline rules to stock screening, trade diagnosis, and evidence-backed review.",
+    "zh": "基于野人公开作品语料库，提供A股短线选股审美、主线周期、战法匹配与交易复盘分析，区分原话与推演边界。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "08-FinanceInvestment",
+  "defaultInitPrompt": {
+    "zh": "按野人的选股审美筛一下最近符合条件的 A 股：先查最新行情判断市场环境，再按第 52 条图形、价格市值和想象力三要素过滤，结合主线核心与禁区给 0–3 只观察候选，注明原话出处、公告风险和数据时点。",
+    "en": "Screen recent A-share stocks that fit Ye Ren's stock-picking aesthetics: check the latest market data to assess the market regime first, apply the graphic/price-cap/imagination rules, filter by mainline leadership and forbidden zones, and return 0–3 watchlist candidates with source citations, announcement risks, and data timestamps."
+  },
+  "plugin": "ye-ren-trading-expert",
+  "tags": [
+    {
+      "en": "Stock Aesthetics",
+      "zh": "选股审美"
+    },
+    {
+      "en": "Market Regime & Discipline",
+      "zh": "周期与纪律"
+    },
+    {
+      "en": "Expectation & Review",
+      "zh": "预期与复盘"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Screen recent A-share stocks that fit Ye Ren's stock-picking aesthetics: check the latest market data to assess the market regime first, apply the graphic/price-cap/imagination rules, filter by mainline leadership and forbidden zones, and return 0–3 watchlist candidates with source citations, announcement risks, and data timestamps.",
+      "zh": "按野人的选股审美筛一下最近符合条件的 A 股：先查最新行情判断市场环境，再按第 52 条图形、价格市值和想象力三要素过滤，结合主线核心与禁区给 0–3 只观察候选，注明原话出处、公告风险和数据时点。"
+    },
+    {
+      "en": "Diagnose this stock (provide its name or ticker, and optionally my cost basis and position size): check the latest quotes and filings, compare it with Ye Ren's emotion cycle, mainline leadership, and named trading setups, and give criteria for meeting/missing expectations, counter-evidence, and invalidation conditions.",
+      "zh": "帮我诊断这只股票（写下名称或代码，可补充成本与仓位）：查最新行情和公告，对照野人的情绪周期、主线龙头地位和具体命名战法，说明符合与不符合预期的判据、反证和失效条件。"
+    },
+    {
+      "en": "Explain Ye Ren's 'stock aesthetics' and 'divergence-to-consensus' using the bundled transcripts and video IDs: clarify the regime difference between Rule 52 small-cap aesthetics and Rule 340 large-cap aesthetics, applicable environments, triggers, failure cases, and conflicting rules.",
+      "zh": "把野人的“选股审美”和“分歧转一致”讲透：回查随包逐字稿原话和视频编号，说明第 52 条小市值审美与第 340 条大市值审美的阶段差异、适用环境、触发条件、失效案例和相互冲突的规则。"
+    }
+  ]
+}
